@@ -1,32 +1,59 @@
+
 #!/bin/bash
-# luckpool = stratum+tcp://ap.luckpool.net:3956
-# vipor    = stratum+tcp://cn.vipor.net:5040
-# verus.io = stratum+tcp://pool.verus.io:9998
-# zergpool = stratum+tcp://verushash.asia.mine.zergpool.com:3300
-# Path to ccminer executable
-ccminer_path="/root/ccminer"
 
-# Mining parameters
-algorithm="verus"
-stratum_server="stratum+tcp://sg.vipor.net:5040"
-base_username="RQDmLkZbRKs51qVnKcPHQeDtPcBZ2Favvk"
-hostname=$(hostname)
-username="${base_username}.${hostname}"
-extra_params="x"
+# ==========================================
+# VERUS COIN MINER - PRIMOLAB ARM
+# Pool: Vipor
+# ==========================================
 
-# Get the number of CPU threads available
-threads=4
+set -o pipefail
 
-# Print the mining configuration
-echo "Algorithm: $algorithm"
-echo "Stratum Server: $stratum_server"
-echo "Username: $username"
-echo "Extra Params: $extra_params"
-echo "Threads: $threads"
+# Mining configuration
+MINER="primo-arm-miner"
+ALGORITHM="verus"
+POOL="stratum+tcp://cn.vipor.net:5040"
 
-# Log file path
-log_file="/var/log/ccminer.log"
+WALLET="RQDmLkZbRKs51qVnKcPHQeDtPcBZ2Favvk"
+WORKER="$(hostname)"
+USERNAME="${WALLET}.${WORKER}"
+PASSWORD="x"
 
+LOG_FILE="/var/log/primo-arm-miner.log"
 
-# Run ccminer with specified parameters and append output to log file
-./ccminer -a "$algorithm" -o "$stratum_server" -u "$username" -p "$extra_params" -t "$threads" | tee -a "$log_file"
+# Locate miner
+if command -v "$MINER" >/dev/null 2>&1; then
+    MINER_PATH="$(command -v "$MINER")"
+elif [ -x "/root/primo-arm-miner" ]; then
+    MINER_PATH="/root/primo-arm-miner"
+else
+    echo "ERROR: primo-arm-miner tidak ditemukan!"
+    echo "Silakan install PrimoLab terlebih dahulu."
+    exit 1
+fi
+
+# Check executable
+if [ ! -x "$MINER_PATH" ]; then
+    echo "ERROR: Miner tidak memiliki izin executable."
+    exit 1
+fi
+
+# Display configuration
+echo "=========================================="
+echo " VERUS COIN MINING - PRIMOLAB"
+echo "=========================================="
+echo "Miner    : $MINER_PATH"
+echo "Algorithm: $ALGORITHM"
+echo "Pool     : $POOL"
+echo "Username : $USERNAME"
+echo "Worker   : $WORKER"
+echo "Threads  : Automatic"
+echo "Log      : $LOG_FILE"
+echo "=========================================="
+
+# Start mining
+exec "$MINER_PATH" \
+    -a "$ALGORITHM" \
+    -o "$POOL" \
+    -u "$USERNAME" \
+    -p "$PASSWORD" \
+    2>&1 | tee -a "$LOG_FILE"
