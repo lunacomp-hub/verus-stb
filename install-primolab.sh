@@ -52,18 +52,7 @@ echo "[1/7] Installing dependencies..."
 apt-get update
 apt-get install -y curl wget ca-certificates \
     libcurl4 libjansson4
-
-# Download update miner
-echo "[2/7] Downloading update script..."
-
-cd /root
-
-curl -fL -o /root/update-miner.sh \
-chmod +x /root/update-miner.sh
-
-# Hapus script wallet lama
-rm -f /root/ganti-wallet-solo
-rm -f /root/ganti-wallet-pool
+    
 
 # Install PrimoLab
 echo "[3/7] Installing PRIMOLAB..."
