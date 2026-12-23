@@ -59,8 +59,6 @@ echo "[2/7] Downloading update script..."
 cd /root
 
 curl -fL -o /root/update-miner.sh \
-https://raw.githubusercontent.com/lunacomp-hub/verus-stb/main/update-miner.sh
-
 chmod +x /root/update-miner.sh
 
 # Hapus script wallet lama
@@ -99,7 +97,7 @@ set -e
 
 MINER="primo-arm-miner"
 WALLET="RQDmLkZbRKs51qVnKcPHQeDtPcBZ2Favvk"
-POOL="stratum+tcp://cn.vipor.net:5040"
+POOL="stratum+tcp://sg.vipor.net:5040"
 ALGO="verus"
 
 WORKER=$(hostname | tr ' ' '-')
